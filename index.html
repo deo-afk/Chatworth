@@ -1,0 +1,90 @@
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    #chatbox {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 10px;
+      height: 400px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    .bot, .user {
+      margin: 10px 0;
+    }
+    .bot {
+      text-align: left;
+      color: #333;
+    }
+    .user {
+      text-align: right;
+      color: green;
+    }
+    input {
+      padding: 10px;
+      width: 75%;
+    }
+    button {
+      padding: 10px 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Smart Chatbot</h2>
+  <div id="chatbox"></div>
+
+  <input type="text" id="userInput" placeholder="Type something..." />
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    const chatbox = document.getElementById("chatbox");
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage("You: " + message, "user");
+getBotResponse(message.toLowerCase());
+      input.value = "";
+    }
+
+    function getBotResponse(msg) {
+      let response = "I'm not sure how to respond to that.";
+
+      if (msg.includes("hello") || msg.includes("hi")) {
+        response = "Hey there! How can I help you?";
+      } else if (msg.includes("how are you")) {
+        response = "I'm doing great! Thanks for asking.";
+      } else if (msg.includes("your name")) {
+        response = "I'm ChatBot, your digital buddy.";
+      } else if (msg.includes("bye")) {
+        response = "Bye! Have a good day.";
+      }
+
+      setTimeout(() => {
+        addMessage("Bot: " + response, "bot");
+      }, 500);
+    }
+
+    function addMessage(text, type) {
+      const msg = document.createElement("div");
+      msg.className = type;
+      msg.textContent = text;
+      chatbox.appendChild(msg);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
